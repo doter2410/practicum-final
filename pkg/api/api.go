@@ -5,13 +5,14 @@ import (
 )
 
 func Init(r *chi.Mux) {
-
+	r.Post("/api/signin", SignInHandler)
 	r.HandleFunc("/api/nextdate", NextDayHandler)
-	r.Post("/api/task", PostTaskHandler)
-	r.Get("/api/tasks", GetTasksHandler)
-	r.Get("/api/task", GetTaskHandler)
-	r.Put("/api/task", EditTaskHandler)
-	r.Post("/api/task/done", TaskDoneHandler)
-	r.Delete("/api/task", DeleteTaskHandler)
+
+	r.Post("/api/task", Auth(PostTaskHandler))
+	r.Get("/api/tasks", Auth(GetTasksHandler))
+	r.Get("/api/task", Auth(GetTaskHandler))
+	r.Put("/api/task", Auth(EditTaskHandler))
+	r.Post("/api/task/done", Auth(TaskDoneHandler))
+	r.Delete("/api/task", Auth(DeleteTaskHandler))
 	r.HandleFunc("/*", HandlerIndex)
 }
