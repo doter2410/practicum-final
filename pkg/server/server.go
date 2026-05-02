@@ -18,7 +18,7 @@ type Server struct {
 
 func Router(logI *log.Logger) *Server {
 	r := chi.NewRouter()
-	r.HandleFunc("/*", api.HandlerIndex)
+	api.Init(r)
 
 	port := os.Getenv("TODO_PORT")
 	if port == "" {

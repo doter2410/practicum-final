@@ -13,9 +13,10 @@ func main() {
 
 	dbFile := os.Getenv("TODO_DBFILE")
 	if dbFile == "" {
-		dbFile = "scheduler.db"
+		dbFile = db.DBName
 	}
-	_, err := db.Init(dbFile)
+
+	err := db.Init(dbFile)
 	if err != nil {
 		logI.Fatal(err)
 	}
